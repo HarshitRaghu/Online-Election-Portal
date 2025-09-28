@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+<%@page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -7,6 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
+
  <h2>Login</h2>
     <!-- Display error message if login fails -->
     <form method="POST" action="checkUser">

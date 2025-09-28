@@ -2,7 +2,11 @@ package com.oep.daoimpl;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.List;
 
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.stereotype.Component;
@@ -19,7 +23,7 @@ public class UserDaoImpl implements UserDao {
 	private HibernateTemplate hTemplate;
 
 	@Override
-	@Transactional
+	@Transactional // Needed for Hibernate session management
     public String addUser(User u, String party, String bio) {
 
         if (Period.between(u.getDob(), LocalDate.now()).getYears() < 18) {
@@ -48,10 +52,34 @@ public class UserDaoImpl implements UserDao {
         }
     }
 
+	
+	@Autowired
+	private SessionFactory sessionFactory;  // Hibernate session factory injected by Spring
 	@Override
-	public String checkUser(String email, String password) {
-		// TODO check user login code here
-		// and return user role
+	public User checkUser(String email, String password) {
+		
+		 // Get current Hibernate session
+		Session session = sessionFactory.getCurrentSession();
+		
+		
+        // HQL query to check user by email and password
+		String hql="FROM User WHERE email=:email AND password=:password";
+		Query<User> query=session.createQuery(hql ,User.class);
+		
+		   // Set parameters to prevent SQL injection
+		query.setParameter("email", email);
+		query.setParameter("password", password);
+		
+		 // Execute query
+		List<User> users=query.list();
+		
+		
+        // If user exists, return the first User object
+
+		if(users!=null && !users.isEmpty()) {
+			return users.get(0);
+		}
+		// If no match found, return null
 		return null;
 	}
 		
