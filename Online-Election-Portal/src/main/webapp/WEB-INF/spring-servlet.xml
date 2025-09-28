@@ -39,6 +39,7 @@
     <property name="annotatedClasses">
     	<list>
     		<value>com.oep.pojo.User</value>
+    		<value>com.oep.pojo.Candidate</value>
     	</list>
     </property>
     </bean>
