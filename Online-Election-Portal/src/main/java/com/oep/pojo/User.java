@@ -16,7 +16,7 @@ public class User {
 
 	private static int count = 0;
 	public enum Role{
-		VOTER, CANDIDATE
+		VOTER, CANDIDATE, ADMIN
 	}
 	
 	@Id

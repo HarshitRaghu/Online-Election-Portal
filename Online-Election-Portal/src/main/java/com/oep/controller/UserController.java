@@ -66,6 +66,7 @@ public class UserController {
 		// if voter > Election list
 		// if candidate > nomination view
 		// if admin > admin dashborad 
+		// since we have different databases in our machine so to test insert an admin record in manually in your database with Role admin
 		return false;
 	}
 }
