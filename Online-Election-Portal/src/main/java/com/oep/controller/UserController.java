@@ -1,5 +1,7 @@
 package com.oep.controller;
 
+import java.net.http.HttpClient;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,12 +24,17 @@ public class UserController {
 		return "index";
 	}
 	
-	@GetMapping("/reg")
+	@GetMapping("/reg") // Registration page mapping
 	public String registerPage() {
 		return "reg";
 	}
 	
-	@PostMapping("/register")
+	@GetMapping("/login")
+	public String loginPage() {
+		return "login";
+	}
+	
+	@PostMapping("/register") // controller mapping
     public String registerUser(
             @RequestParam("name") String name,
             @RequestParam("email") String email,
@@ -50,6 +57,15 @@ public class UserController {
             return "reg";
         }
 
-        return "index";
+        return "login";
     }
+	
+	@PostMapping("/checkUser")
+	public boolean checkUser(@RequestParam("email")String email, @RequestParam("password")String password, Model m) {
+		// next page after login for voter, candidate, and admin
+		// if voter > Election list
+		// if candidate > nomination view
+		// if admin > admin dashborad 
+		return false;
+	}
 }

@@ -47,12 +47,12 @@ public class UserDaoImpl implements UserDao {
             return null;
         }
     }
-	
 
 	@Override
-	public boolean checkUser(User u) {
-		// TODO Auto-generated method stub
-		return false;
+	public String checkUser(String email, String password) {
+		// TODO check user login code here
+		// and return user role
+		return null;
 	}
-	
+		
 }

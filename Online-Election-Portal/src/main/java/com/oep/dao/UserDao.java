@@ -5,5 +5,5 @@ import com.oep.pojo.User;
 public interface UserDao {
 	
 	String addUser(User u, String party, String bio);
-	boolean checkUser(User u);
+	String checkUser(String email, String password);
 }
